@@ -1,87 +1,66 @@
-# Welcome to React Router!
+# Multi-Page-Layout-for-the-Blog-App
 
-A modern, production-ready template for building full-stack React applications using React Router.
+# React Router v7 Blog Application
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+A functional Multi-Page Application (MPA) built with **React Router v7** (formerly Remix). This project demonstrates modern frontend routing techniques, including file-based routing, persistent layouts, and dynamic content loading.
 
-## Features
+## 🚀 Features
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+- **Multi-Page Navigation**: Seamlessly transition between Home, About, and Post views.
+- **Persistent Layout**: Uses the `<Outlet />` pattern to maintain a consistent Navigation Bar and Footer across all pages.
+- **Dynamic Routing**: Uses dynamic URL parameters (`:postId`) to fetch and display specific blog post data.
+- **Programmatic Navigation**: Implementation of the `useNavigate` hook for "Go Back" functionality.
+- **Modern UI**: Styled with custom CSS featuring a dark-mode navbar and responsive card layouts.
 
-## Getting Started
+## 🛠️ Tech Stack
 
-### Installation
+- **Framework**: React Router v7 / Remix
+- **Styling**: Standard CSS (root.css)
+- **Language**: JavaScript / JSX
 
-Install the dependencies:
+## 📦 Installation & Setup
 
-```bash
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/PaulinaS123/Multi-Page-Layout-for-the-Blog-App.git]
+   cd blog-remix-app
+   ```
+
+2. Install dependencies:
+
+```Bash
 npm install
 ```
+3. Run the development server:
 
-### Development
-
-Start the development server with HMR:
-
-```bash
+```Bash
 npm run dev
 ```
+View the app:
+Open http://localhost:5173 (or the port shown in your terminal) in your browser.
 
-Your application will be available at `http://localhost:5173`.
+## 🧪 Test Cases
+As required for the assignment, the following cases were tested during development:
 
-## Building for Production
+### Normal Cases
+Home Feed Rendering: Verified that all posts from app/data/posts.js appear as cards on the home page.
 
-Create a production build:
+Navigation Links: Confirmed that clicking "About" and "Home" in the navbar switches views without a full page reload.
 
-```bash
-npm run build
-```
+Post Selection: Clicking "Read Full Post" correctly routes to /posts/:id and displays the correct content.
 
-## Deployment
+### Edge Cases
+Invalid Post ID: Navigating to a non-existent ID (e.g., /posts/999) displays a "Post Not Found" message with a button to return home.
 
-### Docker Deployment
+Programmatic "Go Back": Verified that clicking the "Go Back" button on a post detail page correctly returns the user to their previous scroll position on the Home feed.
 
-To build and run using Docker:
+URL Direct Entry: Confirmed that typing /about directly into the browser address bar loads the About page correctly without 404 errors.
 
-```bash
-docker build -t my-app .
+## 📁 Project Structure
+app/root.jsx: The main layout and entry point.
 
-# Run the container
-docker run -p 3000:3000 my-app
-```
+app/routes/: Contains all page components (home.tsx, about.jsx, post.$postId.jsx).
 
-The containerized application can be deployed to any platform that supports Docker, including:
+app/data/posts.js: The central data source for blog content.
 
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+app/root.css: Global styles and UI personality.
